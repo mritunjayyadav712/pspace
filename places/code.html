@@ -1,0 +1,636 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Places — Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#4A6B8A',
+        'accent-soft': '#E8F2FF',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3E5',
+        'on-success-container': '#133E2A',
+        'warning': '#8A5A19',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C7',
+        'on-warning-container': '#4A2E05',
+        'light-primary': '#315371',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6B8A',
+        'light-on-primary-container': '#D8EAFF',
+        'light-secondary': '#54606D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E4F4',
+        'light-on-secondary-container': '#3C4855',
+        'light-tertiary': '#6A4A19',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE5C5',
+        'light-on-tertiary-container': '#452B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F5F3',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F6F5F3',
+        'light-surface-dim': '#E5E3DF',
+        'light-surface-bright': '#FAF9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF9F7',
+        'light-surface-container': '#F1F0EC',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E3E1DB',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#DFE3EA',
+        'light-on-surface-variant': '#42474D',
+        'light-outline': '#73777E',
+        'light-outline-variant': '#C2C7CE',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F3',
+        'light-inverse-primary': '#A8CAED',
+        'dark-primary': '#A8CAED',
+        'dark-on-primary': '#0B334F',
+        'dark-primary-container': '#4A6B8A',
+        'dark-on-primary-container': '#D8EAFF',
+        'dark-secondary': '#BBC8D7',
+        'dark-on-secondary': '#26323D',
+        'dark-secondary-container': '#3C4855',
+        'dark-on-secondary-container': '#D7E4F4',
+        'dark-tertiary': '#ECBF83',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#85622F',
+        'dark-on-tertiary-container': '#FFE5C5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#333537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#42474D',
+        'dark-on-surface-variant': '#C2C7CE',
+        'dark-outline': '#8C9198',
+        'dark-outline-variant': '#42474D',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#406180',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Crimson+Pro:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent-soft selection:text-light-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-full lg:w-60 lg:shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/40 lg:min-h-[1024px] lg:sticky lg:top-0 lg:self-start flex flex-col justify-between p-gutter-md lg:p-gutter-lg" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand / Space Header -->
+        <div class="flex items-center justify-between lg:justify-start gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span class="font-display text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">Atelier</span>
+          </div>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="sidebar-nav" aria-label="Primary" class="hidden lg:flex flex-col gap-gutter-xs">
+          <a href="../personal-dashboard/PersonalDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="../movies-catalog/Movies.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">movie</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Movies</span>
+          </a>
+
+          <a href="../shopping-catalog/Shopping.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Shopping</span>
+          </a>
+
+          <a href="#experiences" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">explore</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Experiences</span>
+          </a>
+
+          <a href="#places" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent-soft text-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Places</span>
+          </a>
+
+          <a href="../haves-inventory/Haves.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Haves</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Subtle User Profile Avatar at Bottom -->
+      <div class="hidden lg:flex items-center gap-gutter-md px-gutter-sm pt-gutter-md border-t border-light-outline-variant/40">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMgKWZHAUFXpkuPXIy1faXYmkkZsI7B6hivLkG0EXmCmUIljzoski6O5sxdB-quCkN0Y1LytHMYht1XFj05ykhKUkAcpnPw1F4Sy8u3lE2fhnVFCzr7a8J__IQkWB6O6dfc6WCSnXhDg4PRhiYsivMzxXeYbv30J6YM3lFG3LkdQ8RRr_0n641XQY06wp4NNmIpOuQB7fq3qQnya2Kebi_07rCr9Yh80tqofSuIjjGxsPF7g" alt="User profile avatar" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant/60 shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Sir</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Personal Edition</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Top Bar: Title, Search, Filter Pills, + Add Place -->
+        <header class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Places</h1>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md" id="places-count">8 places</span>
+            </div>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="add-place-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change self-start sm:self-auto">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Place</span>
+            </button>
+          </div>
+
+          <!-- Search + Filter Row -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <!-- Search Bar -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full md:w-80">
+              <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search places</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="places-search-input" type="search" placeholder="Search places..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant/60 pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant shadow-[0_2px_8px_rgba(26,28,30,0.03)] focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter places by visit status">
+              <button type="button" data-filter="all" aria-pressed="true" class="filter-pill px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">All</span>
+              </button>
+              <button type="button" data-filter="want-to-visit" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/50 hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Want to Visit</span>
+              </button>
+              <button type="button" data-filter="visited" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/50 hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Visited</span>
+              </button>
+              <button type="button" data-filter="favourites" aria-pressed="false" class="filter-pill px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/50 hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Favourites</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Responsive 4-Column Item Grid -->
+        <section aria-label="Places collection">
+          <div id="places-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+            <!-- Place 1 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="stonemill-matcha" data-status="want-to-visit" data-favourite="true" data-title="Stonemill Matcha" data-area="Mission, San Francisco" data-category="Cafe" data-address="561 Valencia St, San Francisco, CA 94110" data-notes="Quiet Uji matcha bar with pale oak counters and warm afternoon light. Order the sparkling yuzu matcha and black sesame pastry." data-image="../../images/rec_place_teahouse.jpg" data-maps-url="https://maps.google.com/?q=Stonemill+Matcha+San+Francisco" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkQJYKbRl0iorU6_09Ewb8RUPrq9tuSVajTNHQfeoAidWbuwANpyBVzyPFWtmWZqFX5BFj-TIpupgjDTYb6nPTTOJm3P1M3rEKlXyaWBoq03H3aBbQ4YHlL9XPpyPWYkuk6y6_b9EjxHGqTPNNqc6055H8nVvfCIgDnxS7mfSBtiuyZn4kD4-5SQb2cbKp95_3BPVpI8IK8MzBUZwub2dggIU_rYlMjEA-DZ7TZ2Gqum_k3ifbHOLUkxp5ig" alt="Stonemill Matcha interior" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Stonemill Matcha</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mission, San Francisco</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Cafe</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 2 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="botanical-conservatory" data-status="visited" data-favourite="true" data-title="Botanical Conservatory" data-area="Golden Gate Park, SF" data-category="Park" data-address="100 John F Kennedy Dr, San Francisco, CA 94118" data-notes="Victorian glasshouse filled with rare highland ferns and cloud-forest orchids. Best visited right after opening on weekday mornings." data-image="../../images/rec_place_conservatory.jpg" data-maps-url="https://maps.google.com/?q=Conservatory+of+Flowers+San+Francisco" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrATSuwxQ9-fzTPnwB-PQEHYQ7rQfMgiP-rnBMjsuDK6hT05hPHRUlUKBrkAQpQbPZ65hrLnwzY5m1E7noGMzmnp02Dit_GvnipvydNURORS0qljYP4lbxiUgCKbwHWOxkyk5PWOtVzAOXBfbRh5h4oiLeLcBA4p44rVfWKProT3EKAfiQ3rc_sQz1DZXxOXisPX7YHQJbJXZ5HzTC6gKAZBjF_8RkpzulSxD6wNYQ7VrMBsEgxBYmtIhTQFM9ZATAU" alt="Botanical Conservatory" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Botanical Conservatory</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Golden Gate Park, SF</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Park</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 3 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="hoshinoya-kyoto" data-status="want-to-visit" data-favourite="false" data-title="Hoshinoya Arashiyama" data-area="Kyoto, Japan" data-category="Travel" data-address="11-2 Arashiyama Genrokuzancho, Nishikyo Ward, Kyoto" data-notes="Riverside wooden ryokan accessible only by boat along the Oi River. Book a corner river-view room for November foliage." data-image="../../images/place_kyoto_inn.jpg" data-maps-url="https://maps.google.com/?q=Hoshinoya+Kyoto" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvf1AGRRdY2QN-dpmG3zDM2O3sXyDoVIlETFVe-XDWbE1hWRmimnnxEIJXUk2EhFnrZSVpANwTsS__BG0UQvy77c8tGduxc2xjHuuyReObskYjHyiDmDjG29U7vPX5K0cIo08EvuvbZwx6eaxpH1NaUi8IYm7OxEXRlg1B5gr6FW2La3Qh94Wy1hdAQd6gg996H_LRVxrkIFR57tfijtrUlenZ86EqiY0hoygp6g0EefDCB85tqqhGzw" alt="Hoshinoya Arashiyama" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Hoshinoya Arashiyama</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kyoto, Japan</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Travel</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 4 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="louisiana-museum" data-status="want-to-visit" data-favourite="true" data-title="Louisiana Museum" data-area="Humlebæk, Denmark" data-category="Architecture" data-address="Gl Strandvej 13, 3050 Humlebæk, Denmark" data-notes="Mid-century Nordic pavilions linked by glass corridors overlooking the Øresund Strait. Plan a full day with train from Copenhagen." data-image="../../images/place_atelier_gallery.jpg" data-maps-url="https://maps.google.com/?q=Louisiana+Museum+of+Modern+Art" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8MHMG_i4zGviDk_2ELOUuxeuXj8vivpUMTo5XF51x1TMcOCRXyKjdueBpHFEArtcWhFLAAGnXKwvbEBaPFygM-iK4Rlv_U_6t1e2NGZNhwJ5j9FNOholSMje4GDBJ4UwVcFZGEeW4A0RDNIxapNdIBS3pDtgs48i-gjOLFJTSSFPzRqfw5EnMfyKm4vvnA3lMD731ssYcQSXIWhlnHkOMgpEGYjuRFfxlw7qswV4qYQ7KNtWVKPpiJn7qnQg0Pw" alt="Louisiana Museum" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Louisiana Museum</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Humlebæk, Denmark</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Architecture</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 5 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="sightglass-coffee" data-status="visited" data-favourite="false" data-title="Sightglass Coffee" data-area="SoMa, San Francisco" data-category="Cafe" data-address="270 7th St, San Francisco, CA 94103" data-notes="Spacious timber-loft roastery with an upstairs affogato bar. Great spot to pick up freshly roasted single-origin beans." data-image="../../images/place_coffee_roastery.jpg" data-maps-url="https://maps.google.com/?q=Sightglass+Coffee+7th+St+San+Francisco" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc6lotQiQrlRKd46oFraoquGhDZZPGgkXFy4OF7E-qPxcY5VpT2d68yfziljTE9YvonsmcMVlD9m-8wrcyQ2DRCJnNbVIiJ_TW5z1AuywrljhZofpmdeXBp829Ss5jSD4K0PHkDjQ8Nd1qLOml4sP9RFuj1yPB6JTwQfqalOiKB9Sn8jgAly1ElsZnbK8q25HFYc-K_BzJ885TQkr8c4HBnDX9DfmhShhzWUyPY7Y7VRzK5tWLIDZ2wCzjVyTGw" alt="Sightglass Coffee" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Sightglass Coffee</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">SoMa, San Francisco</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Cafe</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 6 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="big-sur-coast" data-status="visited" data-favourite="true" data-title="Big Sur Coastline" data-area="Central Coast, CA" data-category="Travel" data-address="Highway 1, Big Sur, CA 93920" data-notes="Dramatic coastal drive south of Carmel. Stop at Garrapata State Park trailhead and Nepenthe terrace for late afternoon views." data-image="../../images/place_big_sur_coast.jpg" data-maps-url="https://maps.google.com/?q=Big+Sur+California" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrALBbAO4kLnn5WE0PqoWRZi0Q6BWBrhHp8ICksN_IxHtW2GK8BPAXJHTupOicdzcIrcpuhZ0L_UwOWltVXZiVxfbML5dOeHrNt-6XlwHSPqya7ffuiSBNnfd0pyTE_64P3y2h0qmhoxYXx5jMu2nLBsVTtX3D1jCJNQ84mz1PEKwYwD_WIpBr88bd0S5cFDjxv0wdeALiOFMf4eAQ7sif3KFhewZm6XL-CJAnMXDtSSrc5FXaOtNraz6kr_PHg" alt="Big Sur Coastline" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Big Sur Coastline</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Central Coast, CA</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Travel</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 7 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="merci-book-cafe" data-status="want-to-visit" data-favourite="false" data-title="Merci Used Book Café" data-area="Le Marais, Paris" data-category="Cafe" data-address="111 Boulevard Beaumarchais, 75003 Paris" data-notes="Floor-to-ceiling secondhand books lining a quiet courtyard café. Ideal for a morning espresso and reading." data-image="../../images/place_bookshop_paris.jpg" data-maps-url="https://maps.google.com/?q=Merci+Paris" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFefjFRmrJRhITLJXHVIm4yLwI8ubEFsc_bHvXxhJNeiyY3EAK0-YImlxzEviK2LFCc1ZsgHDyCeUrsxMhu2Pjadh1-w1lJzcCTWXZD7Y2oWngMl3Tl6JUIGIX0fnEMbnBGUxkm7lsvsF2UjkWp9hiWzDHOEaCpB2z27wqXrtppZ5d9ADKvdHM-Udf60To1pQrK58-O9yO9ITCTPG3PyonHgifmUZoaGFTPJJKtSC2YE5kHJc-IOIGAJmKVacl" alt="Merci Used Book Café" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">Merci Used Book Café</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Le Marais, Paris</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Cafe</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Place 8 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-place-id="sea-ranch-chapel" data-status="want-to-visit" data-favourite="false" data-title="The Sea Ranch Chapel" data-area="Sonoma County, CA" data-category="Architecture" data-address="40033 Highway 1, The Sea Ranch, CA 95497" data-notes="Sculptural redwood and cedar sanctuary designed by James Hubbell along the Sonoma bluffs. Pair with a coastal bluff trail walk." data-image="../../images/place_sea_ranch.jpg" data-maps-url="https://maps.google.com/?q=The+Sea+Ranch+Chapel" role="button" tabindex="0" class="place-card group h-full rounded-lg bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt-30hKbpYfZ1xI2WxP2MCXfaowAggm2KX2eyMkQIfcjGskqGwf7f1Ucnf-mVK7I7amWFEhQmD9s49GRXww7_dA4qbSNBWcyZJQlHp3Ze0x2s7Ol6OWPl7h615p_mdQtilS5S1WnfswGeKKUSYOB1fea0MQQ9YFzvrbo2XJNsi86jx6eYkpW2hPuIf7SL3iparWlw7Wvp-03DGx2GBgPISyIhuimq484zEbb148ZfdLiyjyuXmnczO" alt="The Sea Ranch Chapel" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-sm">The Sea Ranch Chapel</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sonoma County, CA</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Architecture</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Centered Popup Modal Overlay (shown open by default on load for Stonemill Matcha) -->
+  <div id="place-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-place-title" class="fixed inset-0 z-50 bg-light-on-surface/35 flex items-center justify-center p-gutter-md lg:p-gutter-xl">
+    <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 shadow-[0_20px_50px_rgba(26,28,30,0.16)] overflow-hidden flex flex-col">
+      <!-- Larger Location Image -->
+      <div class="relative aspect-[16/9] w-full bg-light-surface-container">
+        <img id="modal-place-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCkQJYKbRl0iorU6_09Ewb8RUPrq9tuSVajTNHQfeoAidWbuwANpyBVzyPFWtmWZqFX5BFj-TIpupgjDTYb6nPTTOJm3P1M3rEKlXyaWBoq03H3aBbQ4YHlL9XPpyPWYkuk6y6_b9EjxHGqTPNNqc6055H8nVvfCIgDnxS7mfSBtiuyZn4kD4-5SQb2cbKp95_3BPVpI8IK8MzBUZwub2dggIU_rYlMjEA-DZ7TZ2Gqum_k3ifbHOLUkxp5ig" alt="Stonemill Matcha preview" class="w-full h-full object-cover">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="modal-close-btn" aria-label="Close place details" class="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:bg-light-surface-container-lowest shadow-[0_2px_8px_rgba(26,28,30,0.12)] transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Content & Action Buttons -->
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="modal-place-title" class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Stonemill Matcha</h2>
+            <p id="modal-place-address" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">561 Valencia St, San Francisco, CA 94110</p>
+          </div>
+          <span id="modal-place-category" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-accent-soft text-light-primary shrink-0">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Cafe</span>
+          </span>
+        </div>
+
+        <p id="modal-place-notes" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Quiet Uji matcha bar with pale oak counters and warm afternoon light. Order the sparkling yuzu matcha and black sesame pastry.
+        </p>
+
+        <!-- Action Buttons -->
+        <footer class="pt-gutter-md border-t border-light-outline-variant/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a id="modal-maps-link" href="https://maps.google.com/?q=Stonemill+Matcha+San+Francisco" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Open in Maps</span>
+            </a>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="modal-visited-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>
+              <span id="modal-visited-label" class="font-label text-label-lg" data-design-text-token="label-lg">Mark as Visited</span>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="modal-add-todo-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">playlist_add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Today&#39;s To-Do</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" id="modal-edit-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-sm py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit</span>
+            </button>
+
+            <button type="button" id="modal-delete-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded px-gutter-sm py-gutter-sm text-light-error hover:bg-light-error-container/50 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Delete</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const sidebarNav = document.getElementById('sidebar-nav');
+      if (mobileToggle && sidebarNav) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = !sidebarNav.classList.contains('hidden');
+          sidebarNav.classList.toggle('hidden');
+          sidebarNav.classList.toggle('flex');
+          mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const searchInput = document.getElementById('places-search-input');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const placesGrid = document.getElementById('places-grid');
+      const placesCount = document.getElementById('places-count');
+
+      const modalBackdrop = document.getElementById('place-modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalImage = document.getElementById('modal-place-image');
+      const modalTitle = document.getElementById('modal-place-title');
+      const modalAddress = document.getElementById('modal-place-address');
+      const modalNotes = document.getElementById('modal-place-notes');
+      const modalCategory = document.getElementById('modal-place-category');
+      const modalMapsLink = document.getElementById('modal-maps-link');
+      const modalVisitedBtn = document.getElementById('modal-visited-btn');
+      const modalVisitedLabel = document.getElementById('modal-visited-label');
+      const modalAddTodoBtn = document.getElementById('modal-add-todo-btn');
+      const modalDeleteBtn = document.getElementById('modal-delete-btn');
+
+      let activeFilter = 'all';
+      let activeCard = document.querySelector('.place-card[data-place-id="stonemill-matcha"]');
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const cards = placesGrid.querySelectorAll('.place-card');
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const status = card.dataset.status;
+          const isFav = card.dataset.favourite === 'true';
+          const title = (card.dataset.title || '').toLowerCase();
+          const area = (card.dataset.area || '').toLowerCase();
+          const matchesFilter =
+            activeFilter === 'all' ||
+            (activeFilter === 'favourites' ? isFav : status === activeFilter);
+          const matchesQuery = !query || title.includes(query) || area.includes(query);
+
+          if (matchesFilter && matchesQuery) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        placesCount.textContent = visible + (visible === 1 ? ' place' : ' places');
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.dataset.filter;
+          filterPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              p.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant/50', 'hover:bg-light-surface-container', 'hover:text-light-on-surface');
+              p.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              p.classList.remove('bg-light-primary', 'text-light-on-primary');
+              p.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant/50', 'hover:bg-light-surface-container', 'hover:text-light-on-surface');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      function syncVisitedButton(status) {
+        modalVisitedLabel.textContent = status === 'visited' ? 'Visited' : 'Mark as Visited';
+      }
+
+      function openModal(card) {
+        activeCard = card;
+        modalImage.src = card.dataset.image;
+        modalImage.alt = card.dataset.title + ' preview';
+        modalTitle.textContent = card.dataset.title;
+        modalAddress.textContent = card.dataset.address;
+        modalNotes.textContent = card.dataset.notes;
+        modalCategory.querySelector('span').textContent = card.dataset.category;
+        modalMapsLink.href = card.dataset.mapsUrl || '#';
+        syncVisitedButton(card.dataset.status);
+        modalBackdrop.hidden = false;
+      }
+
+      function closeModal() {
+        modalBackdrop.hidden = true;
+      }
+
+      placesGrid.querySelectorAll('.place-card').forEach((card) => {
+        card.addEventListener('click', function () {
+          openModal(card);
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card);
+          }
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      modalVisitedBtn.addEventListener('click', function () {
+        if (!activeCard) return;
+        const nextStatus = activeCard.dataset.status === 'visited' ? 'want-to-visit' : 'visited';
+        activeCard.dataset.status = nextStatus;
+        syncVisitedButton(nextStatus);
+        applyFilters();
+      });
+
+      modalAddTodoBtn.addEventListener('click', function () {
+        const label = modalAddTodoBtn.querySelector('span[data-design-text-token="label-lg"]');
+        if (label) {
+          label.textContent = 'Added to Today';
+          setTimeout(function () {
+            label.textContent = "Add to Today's To-Do";
+          }, 1800);
+        }
+      });
+
+      modalDeleteBtn.addEventListener('click', function () {
+        if (!activeCard) return;
+        activeCard.remove();
+        activeCard = null;
+        closeModal();
+        applyFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

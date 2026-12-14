@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Entrance Animation Sequence (0s - 2.5s) */
+@keyframes greetingSequence {
+  0% {
+    opacity: 0;
+    transform: translate(var(--greet-dx, 14vw), var(--greet-dy, 36vh)) scale(1.24);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(var(--greet-dx, 14vw), var(--greet-dy, 36vh)) scale(1.24);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(var(--greet-dx, 14vw), var(--greet-dy, 36vh)) scale(1.24);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes fadeSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropEnter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSurfaceEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-greeting {
+  transform-origin: left top;
+  animation: greetingSequence 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.anim-sidebar {
+  animation: fadeSlideRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.8s both;
+  will-change: transform, opacity;
+}
+
+.anim-date {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.85s both;
+}
+
+.anim-weather {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.92s both;
+}
+
+.anim-todo {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.02s both;
+}
+
+.anim-rec-header {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.1s both;
+}
+
+.anim-rec-1 {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.14s both;
+}
+.anim-rec-2 {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.2s both;
+}
+.anim-rec-3 {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.26s both;
+}
+.anim-rec-4 {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.32s both;
+}
+
+.anim-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.anim-modal-backdrop {
+  animation: modalBackdropEnter 180ms ease-out both;
+}
+
+.anim-modal-surface {
+  animation: modalSurfaceEnter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-greeting,
+  .anim-sidebar,
+  .anim-date,
+  .anim-weather,
+  .anim-todo,
+  .anim-rec-header,
+  .anim-rec-1,
+  .anim-rec-2,
+  .anim-rec-3,
+  .anim-rec-4,
+  .anim-view-enter,
+  .anim-modal-backdrop,
+  .anim-modal-surface {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
