@@ -28,9 +28,9 @@ export default function ItemCard({
       tabIndex={0}
       onClick={onClick}
       onKeyDown={handleKeyDown}
-      className={`group h-full rounded-lg overflow-hidden border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(26,28,30,0.07)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
+      className={`group h-full rounded-lg overflow-hidden border border-[#E4DCD0]/80 shadow-[0_2px_10px_rgba(61,53,46,0.04)] hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(61,53,46,0.08)] transition-all duration-surface-enter ease-surface-enter flex flex-col cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary ${
         completed
-          ? 'bg-light-surface-container-low opacity-60 hover:opacity-85'
+          ? 'bg-[#FBF8F3] opacity-60 hover:opacity-85'
           : 'bg-light-surface-container-lowest'
       } ${className}`}
     >

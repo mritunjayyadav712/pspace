@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import PaperBackground from './components/PaperBackground'
 import Sidebar from './components/Sidebar'
 import {
   INITIAL_EXPERIENCES,
@@ -7,7 +8,7 @@ import {
   INITIAL_PLACES,
   INITIAL_SHOPPING,
   INITIAL_TODOS,
-} from './data/atelierData'
+} from './data/pspaceData'
 import {
   createItem,
   createTodo,
@@ -17,7 +18,7 @@ import {
   removeTodo,
   toggleTodoCompletion,
   updateItem,
-} from './lib/atelierApi'
+} from './lib/pspaceApi'
 import { supabase } from './lib/supabase'
 import CategoryView from './views/CategoryView'
 import DashboardView from './views/DashboardView'
@@ -33,12 +34,12 @@ const VALID_VIEWS = new Set([
 ])
 
 const VIEW_TITLES = {
-  dashboard: 'Dashboard — Atelier',
-  movies: 'Movies — Atelier',
-  shopping: 'Shopping — Atelier',
-  experiences: 'Experiences — Atelier',
-  places: 'Places — Atelier',
-  haves: 'Haves — Atelier',
+  dashboard: 'Dashboard — pspace',
+  movies: 'Movies — pspace',
+  shopping: 'Shopping — pspace',
+  experiences: 'Experiences — pspace',
+  places: 'Places — pspace',
+  haves: 'Haves — pspace',
 }
 
 function getInitialView() {
@@ -88,7 +89,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = session ? VIEW_TITLES[activeView] || 'Atelier' : 'Sign In — Atelier'
+    document.title = session ? VIEW_TITLES[activeView] || 'pspace' : 'Sign In — pspace'
   }, [activeView, session])
 
   useEffect(() => {
@@ -311,21 +312,33 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-light-surface text-light-on-surface flex items-center justify-center p-gutter-lg">
-        <div className="flex items-center gap-gutter-sm text-light-on-surface-variant">
-          <span className="w-2.5 h-2.5 rounded-full bg-light-primary animate-pulse" />
-          <span className="font-body text-body-md">Opening Atelier...</span>
+      <>
+        <PaperBackground />
+        <div className="relative z-10 min-h-screen text-light-on-surface flex items-center justify-center p-gutter-lg">
+          <div className="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <span className="w-2.5 h-2.5 rounded-full bg-light-primary animate-pulse" />
+            <span className="font-body text-body-md">Opening pspace...</span>
+          </div>
         </div>
-      </div>
+      </>
     )
   }
 
   if (!session) {
-    return <LoginView />
+    return (
+      <>
+        <PaperBackground />
+        <div className="relative z-10">
+          <LoginView />
+        </div>
+      </>
+    )
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface text-light-on-surface">
+    <>
+      <PaperBackground />
+      <div className="relative z-10 min-h-screen flex flex-col lg:flex-row text-light-on-surface">
       <Sidebar
         activeView={activeView}
         onSelectView={handleSelectView}
@@ -390,6 +403,7 @@ export default function App() {
           )}
         </div>
       </main>
-    </div>
+      </div>
+    </>
   )
 }

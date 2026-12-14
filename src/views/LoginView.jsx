@@ -41,14 +41,14 @@ export default function LoginView() {
   }
 
   return (
-    <div className="min-h-screen bg-light-surface text-light-on-surface flex items-center justify-center p-gutter-lg">
+    <div className="min-h-screen text-light-on-surface flex items-center justify-center p-gutter-lg">
       <div className="anim-modal-surface w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] p-gutter-xl flex flex-col gap-gutter-lg">
         {/* Brand Header */}
         <header className="flex flex-col gap-gutter-sm">
           <div className="flex items-center gap-gutter-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true" />
             <span className="font-display text-headline-md text-light-on-surface tracking-tight">
-              Atelier
+              pspace
             </span>
           </div>
           <h1 className="font-display text-headline-lg text-light-on-surface">
@@ -142,7 +142,7 @@ export default function LoginView() {
 
         <footer className="pt-gutter-md border-t border-light-outline-variant/30 flex items-center justify-between">
           <span className="font-body text-body-sm text-light-on-surface-variant">
-            {mode === 'signin' ? 'New to Atelier?' : 'Already have an account?'}
+            {mode === 'signin' ? 'New to pspace?' : 'Already have an account?'}
           </span>
           <button
             type="button"

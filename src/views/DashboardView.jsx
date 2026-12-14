@@ -1,16 +1,34 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import AddEditItemModal from '../components/AddEditItemModal'
+// import AddEditItemModal from '../components/AddEditItemModal'
 import Badge from '../components/Badge'
-import ItemCard from '../components/ItemCard'
-import ItemModal from '../components/ItemModal'
-import { CATEGORY_CONFIGS, isItemCompleted } from '../config/categoryConfigs'
-import { DAILY_RECOMMENDATIONS } from '../data/atelierData'
-import { fetchTrendingMovie, hasValidTmdbToken } from '../lib/tmdb'
+// import ItemCard from '../components/ItemCard'
+// import ItemModal from '../components/ItemModal'
+import WeatherWidget from '../components/WeatherWidget'
+// import { CATEGORY_CONFIGS, isItemCompleted } from '../config/categoryConfigs'
+// import { DAILY_RECOMMENDATIONS } from '../data/pspaceData'
+// import { fetchTrendingMovie, hasValidTmdbToken } from '../lib/tmdb'
 
 const PRIORITY_VARIANT = {
   High: 'error',
   Medium: 'warning',
   Low: 'neutral',
+}
+
+function getTimeBasedGreeting(date = new Date()) {
+  const hour = date.getHours()
+  if (hour >= 6 && hour < 12) return 'Good Morning, Sir'
+  if (hour >= 12 && hour < 16) return 'Good Afternoon, Sir'
+  if (hour >= 16 && hour < 23) return 'Good Evening, Sir'
+  return 'Late-night, Sir'
+}
+
+function formatTodayDate(date = new Date()) {
+  return date.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
 }
 
 export default function DashboardView({
@@ -20,27 +38,36 @@ export default function DashboardView({
   onAddTodo,
   onDeleteTodo,
   items,
-  onCreateItem,
-  onUpdateItem,
-  onDeleteItem,
-  onMoveToHaves,
+  // onCreateItem,
+  // onUpdateItem,
+  // onDeleteItem,
+  // onMoveToHaves,
   onSeedStarterData,
   seeding,
-  onNavigate,
+  // onNavigate,
   playIntro,
   onIntroComplete,
 }) {
   const [newTask, setNewTask] = useState('')
   const [newPriority, setNewPriority] = useState('Medium')
   const [addingTask, setAddingTask] = useState(false)
-  const [selectedRec, setSelectedRec] = useState(null)
-  const [editItem, setEditItem] = useState(null)
-  const [addedToTodoId, setAddedToTodoId] = useState(null)
-  const [addedToMoviesId, setAddedToMoviesId] = useState(null)
-  const [trendingMovie, setTrendingMovie] = useState(null)
-  const [busyModal, setBusyModal] = useState(false)
+  // const [selectedRec, setSelectedRec] = useState(null)
+  // const [editItem, setEditItem] = useState(null)
+  // const [addedToTodoId, setAddedToTodoId] = useState(null)
+  // const [addedToMoviesId, setAddedToMoviesId] = useState(null)
+  // const [trendingMovie, setTrendingMovie] = useState(null)
+  // const [busyModal, setBusyModal] = useState(false)
+  const [now, setNow] = useState(() => new Date())
   const greetingRef = useRef(null)
 
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setNow(new Date())
+    }, 60_000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  /*
   useEffect(() => {
     if (!hasValidTmdbToken()) return undefined
     const controller = new AbortController()
@@ -55,6 +82,7 @@ export default function DashboardView({
       })
     return () => controller.abort()
   }, [])
+  */
 
   useLayoutEffect(() => {
     const el = greetingRef.current
@@ -103,49 +131,50 @@ export default function DashboardView({
     }
   }
 
+  /*
   const trendingRec = trendingMovie
     ? {
-        id: `tmdb-trending-${trendingMovie.id}`,
-        isLiveItem: false,
-        isTmdbTrending: true,
-        category: 'Trending Film',
-        targetView: 'movies',
-        title: trendingMovie.title,
-        meta: [
-          trendingMovie.year,
-          trendingMovie.voteAverage ? `★ ${trendingMovie.voteAverage}` : null,
-          'TMDB Weekly',
-        ]
-          .filter(Boolean)
-          .join(' · '),
-        image: trendingMovie.posterUrl,
-        fallbackIcon: 'movie',
-        notes: trendingMovie.overview,
-        link: trendingMovie.link,
-      }
+      id: `tmdb-trending-${trendingMovie.id}`,
+      isLiveItem: false,
+      isTmdbTrending: true,
+      category: 'Trending Film',
+      targetView: 'movies',
+      title: trendingMovie.title,
+      meta: [
+        trendingMovie.year,
+        trendingMovie.voteAverage ? `★ ${trendingMovie.voteAverage}` : null,
+        'TMDB Weekly',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      image: trendingMovie.posterUrl,
+      fallbackIcon: 'movie',
+      notes: trendingMovie.overview,
+      link: trendingMovie.link,
+    }
     : null
 
   const baseRecommendations =
     items.length > 0
       ? items.slice(0, trendingRec ? 3 : 4).map((item) => ({
-          id: item.id,
-          isLiveItem: true,
-          item,
-          category:
-            CATEGORY_CONFIGS[item.category]?.title ||
-            item.category?.charAt(0).toUpperCase() + item.category?.slice(1),
-          targetView: item.category,
-          title: item.title,
-          meta: item.price || item.status || 'Curated item',
-          image: item.image_url,
-          fallbackIcon: CATEGORY_CONFIGS[item.category]?.fallbackIcon || 'image',
-          notes: item.notes,
-        }))
+        id: item.id,
+        isLiveItem: true,
+        item,
+        category:
+          CATEGORY_CONFIGS[item.category]?.title ||
+          item.category?.charAt(0).toUpperCase() + item.category?.slice(1),
+        targetView: item.category,
+        title: item.title,
+        meta: item.price || item.status || 'Curated item',
+        image: item.image_url,
+        fallbackIcon: CATEGORY_CONFIGS[item.category]?.fallbackIcon || 'image',
+        notes: item.notes,
+      }))
       : DAILY_RECOMMENDATIONS.slice(trendingRec ? 1 : 0).map((rec) => ({
-          ...rec,
-          isLiveItem: false,
-          fallbackIcon: CATEGORY_CONFIGS[rec.targetView]?.fallbackIcon || 'image',
-        }))
+        ...rec,
+        isLiveItem: false,
+        fallbackIcon: CATEGORY_CONFIGS[rec.targetView]?.fallbackIcon || 'image',
+      }))
 
   const recommendations = trendingRec
     ? [trendingRec, ...baseRecommendations].slice(0, 4)
@@ -247,83 +276,50 @@ export default function DashboardView({
 
     return list
   }
+  */
 
   return (
     <div className="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
       {/* Top Bento Row: Header Greeting + Weather Widget */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-        <header className="lg:col-span-8 flex flex-col gap-gutter-xs py-gutter-sm">
+        <header className="lg:col-span-7 flex flex-col gap-gutter-xs py-gutter-sm">
           <h1
             ref={greetingRef}
-            className={`${
-              playIntro ? 'anim-greeting' : ''
-            } w-fit font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance`}
+            className={`${playIntro ? 'anim-greeting' : ''
+              } w-fit font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance`}
           >
-            Good afternoon, Sir
+            {getTimeBasedGreeting(now)}
           </h1>
           <p
-            className={`${
-              playIntro ? 'anim-date' : ''
-            } font-body text-body-md text-light-on-surface-variant`}
+            className={`${playIntro ? 'anim-date' : ''
+              } font-body text-body-md text-light-on-surface-variant`}
           >
-            Monday, December 14, 2026
+            {formatTodayDate(now)}
           </p>
         </header>
 
-        {/* Weather Widget */}
-        <article
-          className={`${
-            playIntro ? 'anim-weather' : ''
-          } lg:col-span-4 rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] flex items-center justify-between gap-gutter-md`}
-        >
-          <div className="flex flex-col gap-gutter-xs">
-            <div className="flex items-baseline gap-gutter-sm">
-              <span className="font-mono text-headline-lg text-light-on-surface tabular-nums">
-                62°F
-              </span>
-              <span className="font-body text-body-sm text-light-on-surface-variant">
-                Partly Cloudy
-              </span>
-            </div>
-            <div className="flex items-center gap-gutter-xs text-light-on-surface-variant">
-              <span
-                className="material-symbols-outlined text-[16px] text-light-primary"
-                aria-hidden="true"
-              >
-                location_on
-              </span>
-              <span className="font-body text-body-sm">San Francisco, CA</span>
-            </div>
-          </div>
-          <div className="w-12 h-12 rounded-md bg-accent-soft flex items-center justify-center shrink-0">
-            <span
-              className="material-symbols-outlined text-[26px] text-light-primary"
-              aria-hidden="true"
-            >
-              partly_cloudy_day
-            </span>
-          </div>
-        </article>
+        <WeatherWidget
+          className={`${playIntro ? 'anim-weather' : ''} lg:col-span-5`}
+        />
       </section>
 
       {/* Middle Bento Row: Today's To-Do List */}
       <section aria-labelledby="todo-heading">
         <article
-          className={`${
-            playIntro ? 'anim-todo' : ''
-          } rounded-lg bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant/40 shadow-[0_2px_10px_rgba(26,28,30,0.04)] flex flex-col gap-gutter-md`}
+          className={`${playIntro ? 'anim-todo' : ''
+            } rounded-lg bg-[#FAF6F0] p-gutter-lg border border-[#E6DDD0] shadow-[0_4px_16px_rgba(61,53,46,0.06)] flex flex-col gap-gutter-md`}
         >
-          <header className="flex items-center justify-between gap-gutter-md">
+          <header className="flex items-center justify-between gap-gutter-md pb-gutter-xs border-b border-[#EAE0D5]">
             <div className="flex items-center gap-gutter-sm">
               <h2
                 id="todo-heading"
-                className="font-headline text-headline-md text-light-on-surface"
+                className="font-headline text-headline-md text-[#3D352E]"
               >
                 Today&apos;s To-Do List
               </h2>
               <span
                 role="status"
-                className="inline-flex items-center justify-center min-w-[24px] h-5 px-2 rounded-full bg-light-surface-container text-light-on-surface-variant"
+                className="inline-flex items-center justify-center min-w-[24px] h-5 px-2 rounded-full bg-[#EFE7DA] text-stone-600"
               >
                 <span className="font-mono text-label-sm tabular-nums">
                   {completedCount} / {todos.length}
@@ -335,7 +331,7 @@ export default function DashboardView({
                 type="button"
                 disabled={seeding}
                 onClick={onSeedStarterData}
-                className="inline-flex items-center gap-gutter-xs rounded px-gutter-sm py-1 text-light-primary hover:bg-accent-soft disabled:opacity-60 transition-colors duration-state-change"
+                className="inline-flex items-center gap-gutter-xs rounded px-gutter-sm py-1 text-[#8B6F4E] hover:bg-[#EFE7DA] disabled:opacity-60 transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                   auto_awesome
@@ -345,7 +341,7 @@ export default function DashboardView({
                 </span>
               </button>
             ) : (
-              <span className="font-body text-body-sm text-light-on-surface-variant">
+              <span className="font-body text-body-sm text-stone-500">
                 Focus
               </span>
             )}
@@ -353,15 +349,15 @@ export default function DashboardView({
 
           {/* Interactive Checklist */}
           {todosLoading ? (
-            <div className="py-gutter-md font-body text-body-sm text-light-on-surface-variant">
+            <div className="py-gutter-md font-body text-body-sm text-stone-500">
               Loading today&apos;s tasks...
             </div>
           ) : todos.length === 0 ? (
-            <div className="py-gutter-md font-body text-body-sm text-light-on-surface-variant">
+            <div className="py-gutter-md font-body text-body-sm text-stone-500">
               No tasks for today yet. Add one below to get started.
             </div>
           ) : (
-            <ul className="flex flex-col divide-y divide-light-outline-variant/30">
+            <ul className="flex flex-col divide-y divide-[#EAE0D5]">
               {todos.map((todo) => (
                 <li
                   key={todo.id}
@@ -372,14 +368,13 @@ export default function DashboardView({
                       type="checkbox"
                       checked={Boolean(todo.is_completed)}
                       onChange={() => onToggleTodo(todo)}
-                      className="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary focus:ring-offset-0 transition-colors duration-state-change"
+                      className="w-4 h-4 rounded-sm border-[#CBBBA8] bg-[#FFFDF9] text-[#8B6F4E] focus:ring-[#8B6F4E]/40 focus:ring-offset-0 transition-colors duration-state-change"
                     />
                     <span
-                      className={`font-body text-body-md transition-colors duration-state-change ${
-                        todo.is_completed
-                          ? 'text-light-on-surface-variant line-through'
-                          : 'text-light-on-surface'
-                      }`}
+                      className={`font-body text-body-md transition-colors duration-state-change ${todo.is_completed
+                        ? 'text-stone-500 line-through'
+                        : 'text-[#3D352E]'
+                        }`}
                     >
                       {todo.title}
                     </span>
@@ -392,7 +387,7 @@ export default function DashboardView({
                       type="button"
                       onClick={() => onDeleteTodo(todo.id)}
                       aria-label={`Delete task ${todo.title}`}
-                      className="inline-flex items-center justify-center w-7 h-7 rounded text-light-outline hover:text-light-error hover:bg-light-error-container/40 transition-colors duration-state-change"
+                      className="inline-flex items-center justify-center w-7 h-7 rounded text-stone-400 hover:text-light-error hover:bg-light-error-container/40 transition-colors duration-state-change"
                     >
                       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                         delete
@@ -405,13 +400,13 @@ export default function DashboardView({
           )}
 
           {/* Quick "+ Add task" Input */}
-          <footer className="pt-gutter-sm border-t border-light-outline-variant/30">
+          <footer className="pt-gutter-sm border-t border-[#EAE0D5]">
             <form onSubmit={handleSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm">
               <label className="flex-1 min-w-[200px]">
                 <span className="sr-only font-label text-label-lg">Add a new task</span>
                 <div className="relative flex items-center">
                   <span
-                    className="material-symbols-outlined text-[18px] text-light-primary absolute left-3 pointer-events-none"
+                    className="material-symbols-outlined text-[18px] text-[#8B6F4E] absolute left-3 pointer-events-none"
                     aria-hidden="true"
                   >
                     add
@@ -421,7 +416,7 @@ export default function DashboardView({
                     value={newTask}
                     onChange={(e) => setNewTask(e.target.value)}
                     placeholder="Add task..."
-                    className="w-full rounded bg-light-surface-container-low border border-light-outline-variant/50 pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:bg-light-surface-container-lowest transition-colors duration-state-change"
+                    className="w-full rounded bg-[#FFFDF9] border border-[#DFD4C5] pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-[#3D352E] placeholder:text-stone-500 focus:border-[#8B6F4E] focus:ring-1 focus:ring-[#8B6F4E]/40 focus:bg-white transition-colors duration-state-change"
                   />
                 </div>
               </label>
@@ -429,7 +424,7 @@ export default function DashboardView({
                 aria-label="Task priority"
                 value={newPriority}
                 onChange={(e) => setNewPriority(e.target.value)}
-                className="rounded bg-light-surface-container-low border border-light-outline-variant/50 px-gutter-sm py-gutter-sm font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change"
+                className="rounded bg-[#FFFDF9] border border-[#DFD4C5] px-gutter-sm py-gutter-sm font-label text-label-lg text-[#3D352E] focus:border-[#8B6F4E] focus:ring-1 focus:ring-[#8B6F4E]/40 transition-colors duration-state-change"
               >
                 <option value="High">High</option>
                 <option value="Medium">Medium</option>
@@ -438,7 +433,7 @@ export default function DashboardView({
               <button
                 type="submit"
                 disabled={addingTask}
-                className="inline-flex items-center justify-center rounded px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0"
+                className="inline-flex items-center justify-center rounded px-gutter-md py-gutter-sm bg-[#8B6F4E] text-white hover:bg-[#755B3D] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6F4E] transition-colors duration-state-change ease-state-change shrink-0"
               >
                 <span className="font-label text-label-lg">
                   {addingTask ? 'Adding...' : 'Add'}
@@ -449,12 +444,12 @@ export default function DashboardView({
         </article>
       </section>
 
-      {/* Bottom Bento Row: Daily Recommendations */}
+      {/* Bottom Bento Row: Daily Recommendations (commented out) */}
+      {/*
       <section aria-labelledby="recommendations-heading" className="flex flex-col gap-gutter-md">
         <div
-          className={`${
-            playIntro ? 'anim-rec-header' : ''
-          } flex items-center justify-between`}
+          className={`${playIntro ? 'anim-rec-header' : ''
+            } flex items-center justify-between`}
         >
           <h2
             id="recommendations-heading"
@@ -497,7 +492,6 @@ export default function DashboardView({
         </div>
       </section>
 
-      {/* Detail Popup Modal for Recommended Cards */}
       <ItemModal
         isOpen={Boolean(selectedRec)}
         onClose={() => setSelectedRec(null)}
@@ -517,14 +511,14 @@ export default function DashboardView({
         onDelete={
           activeLiveItem
             ? async () => {
-                setBusyModal(true)
-                try {
-                  await onDeleteItem(activeLiveItem.id)
-                  setSelectedRec(null)
-                } finally {
-                  setBusyModal(false)
-                }
+              setBusyModal(true)
+              try {
+                await onDeleteItem(activeLiveItem.id)
+                setSelectedRec(null)
+              } finally {
+                setBusyModal(false)
               }
+            }
             : null
         }
         deleting={busyModal}
@@ -553,6 +547,7 @@ export default function DashboardView({
           }}
         />
       )}
+      */}
     </div>
   )
 }
